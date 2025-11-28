@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Activity log for notes">
+    <title>Activity Log - My Notes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Activity Log</h1>
+            <p>Track all changes to your notes</p>
+        </header>
+
+        <div class="action-bar">
+            <h2>Recent Activity</h2>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">
+                ← Back to Notes
+            </a>
+        </div>
+
+        {% if logs %}
+        <div class="activity-timeline">
+            {% for log in logs %}
+            <div class="activity-item activity-{{ log['action'] }}">
+                <div class="activity-icon">
+                    {% if log['action'] == 'created' %}
+                    ✨
+                    {% elif log['action'] == 'edited' %}
+                    ✏️
+                    {% elif log['action'] == 'deleted' %}
+                    🗑️
+                    {% elif log['action'] == 'restored' %}
+                    ↩️
+                    {% endif %}
+                </div>
+                <div class="activity-content">
+                    <div class="activity-header">
+                        <span class="activity-action">
+                            {% if log['action'] == 'created' %}
+                            Created note
+                            {% elif log['action'] == 'edited' %}
+                            Edited note
+                            {% elif log['action'] == 'deleted' %}
+                            Deleted note
+                            {% elif log['action'] == 'restored' %}
+                            Restored note
+                            {% endif %}
+                        </span>
+                        <strong>"{{ log['note_title'] }}"</strong>
+                    </div>
+                    <div class="activity-time">
+                        {{ log['timestamp'] }}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            <h2>No activity yet</h2>
+            <p>Start creating notes to see activity here</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>
